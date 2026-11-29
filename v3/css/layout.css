@@ -541,7 +541,7 @@
    da telefono). Il soggetto è al centro, tranne il cavallo (a sinistra, per lasciare spazio
    alla scheda della vetrina in home) e il T. rex (testa a destra). */
 .tema-mitologia { --fuoco: 22% 50%; }
-.tema-dinosauri { --fuoco: 66% 50%; }
+.tema-dinosauri { --fuoco: 88% 50%; }
 .arco img, .sfondo-mostra img { object-position: var(--fuoco, 50% 50%); }
 
 .filtro {
