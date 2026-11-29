@@ -1,6 +1,7 @@
 # Immagini della v3
 
-Le foto in `v3/img/` (mostre, prodotti e `home-museo.webp`) sono generate con **FLUX.2 [klein]** di Black Forest Labs: 9 con il modello 4B (licenza Apache 2.0) e 7, segnate «9B» nella tabella, rifatte con il 9B (licenza non commerciale) dopo una revisione che ne aveva trovato difetti di anatomia o di forma;
+Le foto in `v3/img/` (mostre, prodotti e `home-museo.webp`) sono generate tutte con **FLUX.2 [klein] 4B** di Black Forest Labs (licenza Apache 2.0); 9 sono state rifatte, con prompt più precisi, dopo una revisione che vi aveva trovato difetti di anatomia o di forma.
+Generate
 in locale con ComfyUI: modello distillato fp8, 4 passi, sampler euler, CFG 1. Salvate in WebP qualità 80:
 mostre 1600×1000 (generate a 1920×1200), home 1600×1200, prodotti 800×600 (generati a 1024×768).
 
