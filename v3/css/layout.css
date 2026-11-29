@@ -539,9 +539,10 @@
 .arco img { width: 100%; height: 100%; object-fit: cover; }
 /* Punto da tenere in vista quando la foto è ritagliata stretta (elenco, testata della mostra
    da telefono). Il soggetto è al centro, tranne il cavallo (a sinistra, per lasciare spazio
-   alla scheda della vetrina in home) e il T. rex (testa a destra). */
+   alla scheda della vetrina in home), il T. rex e il mammut (testa a destra). */
 .tema-mitologia { --fuoco: 22% 50%; }
 .tema-dinosauri { --fuoco: 88% 50%; }
+.tema-glaciale { --fuoco: 70% 50%; }
 .arco img, .sfondo-mostra img { object-position: var(--fuoco, 50% 50%); }
 
 .filtro {
