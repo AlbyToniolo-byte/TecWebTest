@@ -170,6 +170,15 @@ function asset(string $percorso): string
     return '../' . ltrim($percorso, '/');
 }
 
+/**
+ * Immagine di una mostra o di un prodotto. Il database, comune alle tre versioni, tiene i
+ * percorsi delle illustrazioni .svg; la v3 usa al loro posto le foto .webp con lo stesso nome.
+ */
+function immagine(string $percorso): string
+{
+    return asset(preg_replace('/\.svg$/', '.webp', $percorso));
+}
+
 // --- Account e accesso ---------------------------------------------------------
 // In sessione c'è solo l'id dell'utente; i suoi dati si rileggono dal database a ogni pagina,
 // così un account cancellato o un ruolo cambiato valgono subito.

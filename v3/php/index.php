@@ -38,7 +38,7 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
 </section>
 
 <section class="v2-sezione v2-doppia" aria-labelledby="titolo-tempo">
-    <figure class="v2-media" data-rivela=""><img src="<?= e(asset('img/mostre/dinosauri.svg')) ?>" alt="" width="1600" height="1000" loading="lazy" /></figure>
+    <figure class="v2-media" data-rivela=""><img src="<?= e(asset('img/home-museo.webp')) ?>" alt="" width="1600" height="1200" loading="lazy" /></figure>
     <div>
         <h2 id="titolo-tempo">Qui, il tempo si visita a piedi.</h2>
         <p>Prende il nome da Crono, il titano che divorava i figli, e da Chronos, il tempo che tutto consuma. Ogni piano è un'epoca che non c'è più: la attraversi in un pomeriggio, scendendo dalle stelle al mare.</p>
@@ -50,7 +50,7 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
 <?php if ($speciale): ?>
 <section class="v2-scuro v2-fascia" aria-labelledby="titolo-speciale">
     <div class="v2-vetrina">
-        <img src="<?= e(asset($speciale['immagine'])) ?>" alt="" width="1600" height="1000" loading="lazy" />
+        <img src="<?= e(immagine($speciale['immagine'])) ?>" alt="" width="1600" height="1000" loading="lazy" />
         <div class="v2-vetrina-scheda">
             <p class="v2-occhiello">Fino al <?= e(data_estesa($speciale['data_fine'], true)) ?></p>
             <h2 id="titolo-speciale"><?= e($speciale['titolo']) ?></h2>

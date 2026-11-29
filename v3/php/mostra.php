@@ -29,7 +29,7 @@ $prodotti = query('SELECT nome, prezzo FROM prodotti WHERE mostra_id = :id ORDER
 briciole([['esibizioni.php', 'Mostre ed eventi'], [null, $mostra['titolo']]]);
 pagina_inizio($mostra['titolo'], $mostra['sommario'], 'esibizioni', $mostra['tema'], true, SCRIPT_SCORRIMENTO);
 ?>
-<div class="sfondo-mostra"><img src="<?= e(asset($mostra['immagine'])) ?>" alt="" width="1600" height="1000" fetchpriority="high" /></div>
+<div class="sfondo-mostra"><img src="<?= e(immagine($mostra['immagine'])) ?>" alt="" width="1600" height="1000" fetchpriority="high" /></div>
 
 <header class="apertura">
     <div class="contenitore">

@@ -196,7 +196,7 @@ pagina_inizio('Shop', 'Libri, riproduzioni e oggetti ispirati alle mostre di Kro
             <?php foreach ($prodotti as $p): $idq = 'quantita-' . $p['id']; ?>
                 <li class="prodotto">
                     <h3><?= e($p['nome']) ?></h3>
-                    <figure class="prodotto-immagine"><img src="<?= e(asset($p['immagine'])) ?>" alt="" width="800" height="600" loading="lazy" /></figure>
+                    <figure class="prodotto-immagine"><img src="<?= e(immagine($p['immagine'])) ?>" alt="" width="800" height="600" loading="lazy" /></figure>
                     <p class="prodotto-mostra"><?= e($p['categoria']) ?><?= $p['mostra'] ? ', dalla mostra ' . e($p['mostra']) : '' ?></p>
                     <p><?= e($p['descrizione']) ?></p>
                     <p class="prodotto-prezzo"><?= e(prezzo($p['prezzo'])) ?></p>
