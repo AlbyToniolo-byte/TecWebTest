@@ -29,7 +29,14 @@ $prodotti = query('SELECT nome, prezzo FROM prodotti WHERE mostra_id = :id ORDER
 briciole([['esibizioni.php', 'Mostre ed eventi'], [null, $mostra['titolo']]]);
 pagina_inizio($mostra['titolo'], $mostra['sommario'], 'esibizioni', $mostra['tema'], true, SCRIPT_SCORRIMENTO);
 ?>
-<div class="sfondo-mostra"><img src="<?= e(immagine($mostra['immagine'])) ?>" alt="" width="1600" height="1000" fetchpriority="high" /></div>
+<?php
+// Una mostra può avere una foto solo per la sua pagina (<nome>-pagina.webp); altrimenti si usa quella dell'elenco.
+$foto = preg_replace('/\.svg$/', '-pagina.svg', $mostra['immagine']);
+if (!is_file(__DIR__ . '/../' . preg_replace('/\.svg$/', '.webp', $foto))) {
+    $foto = $mostra['immagine'];
+}
+?>
+<div class="sfondo-mostra"><img src="<?= e(immagine($foto)) ?>" alt="" width="1600" height="1000" fetchpriority="high" /></div>
 
 <header class="apertura">
     <div class="contenitore">

@@ -544,6 +544,8 @@
 .tema-dinosauri { --fuoco: 88% 50%; }
 .tema-glaciale { --fuoco: 70% 50%; }
 .arco img, .sfondo-mostra img { object-position: var(--fuoco, 50% 50%); }
+/* La pagina della mitologia ha una foto sua (gli dèi dell'Olimpo), con Zeus al centro. */
+.tema-mitologia .sfondo-mostra img { object-position: 50% 50%; }
 
 .filtro {
     display: flex;
