@@ -86,13 +86,13 @@ INSERT INTO reperti (mostra_id, nome, datazione, descrizione, ordine) VALUES
 ((SELECT id FROM mostre WHERE slug='atlantide'), 'Plastico di Pavlopetri', 'circa 3000 a.C.', 'La città sommersa più antica conosciuta, ricostruita in scala 1:200.', 3);
 
 INSERT INTO eventi (mostra_id, titolo, descrizione, inizio, durata_min, luogo, prezzo, posti) VALUES
-((SELECT id FROM mostre WHERE slug='mitologia'), 'Dall''Odissea al cinema', 'Un incontro su come il viaggio di Odisseo è stato raccontato, dipinto e filmato.', '2026-11-07 18:00', 90, 'Auditorium', 0, 180),
-((SELECT id FROM mostre WHERE slug='mondo-celeste'), 'Osservazione in terrazza', 'Con i telescopi del museo e un astronomo che guida l''osservazione. Si annulla in caso di nuvole.', '2026-11-13 20:30', 120, 'Terrazza', 7.50, 40),
-((SELECT id FROM mostre WHERE slug='dinosauri'), 'Piccoli paleontologi', 'Laboratorio per bambini dai 6 ai 10 anni: si scava, si pulisce e si riconosce un fossile.', '2026-11-15 10:30', 75, 'Laboratorio didattico', 4.50, 20),
-((SELECT id FROM mostre WHERE slug='atlantide'), 'Visita guidata: le città sommerse', 'Un''archeologa subacquea racconta come si scava sotto il mare.', '2026-11-21 16:00', 60, 'Sale 7–8', 4, 25),
-((SELECT id FROM mostre WHERE slug='era-glaciale'), 'Notte tra i ghiacci', 'Apertura serale con visita a lume di torcia nella sala della grotta.', '2026-11-28 21:00', 90, 'Sale 5–6', 9.50, 60),
-(NULL, 'Kronos per tutti: visita in LIS', 'Visita guidata a tutto il museo in Lingua dei Segni Italiana.', '2026-12-05 15:00', 90, 'Atrio', 0, 25),
-((SELECT id FROM mostre WHERE slug='mitologia'), 'Dentro il cavallo', 'Visita guidata all''installazione con apertura del vano interno.', '2026-12-12 11:00', 45, 'Sala 9', 4, 15);
+((SELECT id FROM mostre WHERE slug='mitologia'), 'Dall''Odissea al cinema', 'Un incontro su come il viaggio di Odisseo è stato raccontato, dipinto e filmato.', '2027-01-23 18:00', 90, 'Auditorium', 0, 180),
+((SELECT id FROM mostre WHERE slug='mondo-celeste'), 'Osservazione in terrazza', 'Con i telescopi del museo e un astronomo che guida l''osservazione. Si annulla in caso di nuvole.', '2027-01-29 20:30', 120, 'Terrazza', 7.50, 40),
+((SELECT id FROM mostre WHERE slug='dinosauri'), 'Piccoli paleontologi', 'Laboratorio per bambini dai 6 ai 10 anni: si scava, si pulisce e si riconosce un fossile.', '2027-02-21 10:30', 75, 'Laboratorio didattico', 4.50, 20),
+((SELECT id FROM mostre WHERE slug='atlantide'), 'Visita guidata: le città sommerse', 'Un''archeologa subacquea racconta come si scava sotto il mare.', '2027-02-27 16:00', 60, 'Sale 7–8', 4, 25),
+((SELECT id FROM mostre WHERE slug='era-glaciale'), 'Notte tra i ghiacci', 'Apertura serale con visita a lume di torcia nella sala della grotta.', '2027-03-13 21:00', 90, 'Sale 5–6', 9.50, 60),
+(NULL, 'Kronos per tutti: visita in LIS', 'Visita guidata a tutto il museo in Lingua dei Segni Italiana.', '2027-02-06 15:00', 90, 'Atrio', 0, 25),
+((SELECT id FROM mostre WHERE slug='mitologia'), 'Dentro il cavallo', 'Visita guidata all''installazione con apertura del vano interno.', '2027-01-16 11:00', 45, 'Sala 9', 4, 15);
 
 INSERT INTO orari (giorno, apertura, chiusura) VALUES
 (1, NULL, NULL),
