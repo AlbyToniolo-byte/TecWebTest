@@ -1,0 +1,151 @@
+{
+ "checks": [
+  {
+   "id": "giorno-te-su-pag",
+   "foreground": "#000000",
+   "background": "#ffffff",
+   "minimo": 4.5,
+   "rapporto": 21.0
+  },
+  {
+   "id": "giorno-tenue-su-pag",
+   "foreground": "#555555",
+   "background": "#ffffff",
+   "minimo": 4.5,
+   "rapporto": 7.46
+  },
+  {
+   "id": "giorno-vis-su-pag",
+   "foreground": "#666666",
+   "background": "#ffffff",
+   "minimo": 4.5,
+   "rapporto": 5.74
+  },
+  {
+   "id": "giorno-err-su-pag",
+   "foreground": "#b00020",
+   "background": "#ffffff",
+   "minimo": 4.5,
+   "rapporto": 7.33
+  },
+  {
+   "id": "giorno-te-su-sup",
+   "foreground": "#000000",
+   "background": "#f0f0f0",
+   "minimo": 4.5,
+   "rapporto": 18.43
+  },
+  {
+   "id": "giorno-tenue-su-sup",
+   "foreground": "#555555",
+   "background": "#f0f0f0",
+   "minimo": 4.5,
+   "rapporto": 6.54
+  },
+  {
+   "id": "giorno-vis-su-sup",
+   "foreground": "#666666",
+   "background": "#f0f0f0",
+   "minimo": 4.5,
+   "rapporto": 5.04
+  },
+  {
+   "id": "giorno-err-su-sup",
+   "foreground": "#b00020",
+   "background": "#f0f0f0",
+   "minimo": 4.5,
+   "rapporto": 6.43
+  },
+  {
+   "id": "giorno-visitato-non-visitato",
+   "foreground": "#666666",
+   "background": "#000000",
+   "minimo": 3,
+   "rapporto": 3.66
+  },
+  {
+   "id": "notte-te-su-pag",
+   "foreground": "#ffffff",
+   "background": "#000000",
+   "minimo": 4.5,
+   "rapporto": 21.0
+  },
+  {
+   "id": "notte-tenue-su-pag",
+   "foreground": "#bdbdbd",
+   "background": "#000000",
+   "minimo": 4.5,
+   "rapporto": 11.18
+  },
+  {
+   "id": "notte-vis-su-pag",
+   "foreground": "#939393",
+   "background": "#000000",
+   "minimo": 4.5,
+   "rapporto": 6.84
+  },
+  {
+   "id": "notte-err-su-pag",
+   "foreground": "#ff9c94",
+   "background": "#000000",
+   "minimo": 4.5,
+   "rapporto": 10.44
+  },
+  {
+   "id": "notte-te-su-sup",
+   "foreground": "#ffffff",
+   "background": "#1c1c1c",
+   "minimo": 4.5,
+   "rapporto": 17.04
+  },
+  {
+   "id": "notte-tenue-su-sup",
+   "foreground": "#bdbdbd",
+   "background": "#1c1c1c",
+   "minimo": 4.5,
+   "rapporto": 9.07
+  },
+  {
+   "id": "notte-vis-su-sup",
+   "foreground": "#939393",
+   "background": "#1c1c1c",
+   "minimo": 4.5,
+   "rapporto": 5.55
+  },
+  {
+   "id": "notte-err-su-sup",
+   "foreground": "#ff9c94",
+   "background": "#1c1c1c",
+   "minimo": 4.5,
+   "rapporto": 8.47
+  },
+  {
+   "id": "notte-visitato-non-visitato",
+   "foreground": "#939393",
+   "background": "#ffffff",
+   "minimo": 3,
+   "rapporto": 3.07
+  },
+  {
+   "id": "testo-su-foto-bianca-con-ombra",
+   "foreground": "#ffffff",
+   "background": "#3d3d3d",
+   "minimo": 4.5,
+   "rapporto": 10.86
+  },
+  {
+   "id": "titolo-visitato-su-foto-bianca-con-ombra",
+   "foreground": "#939393",
+   "background": "#3d3d3d",
+   "minimo": 3,
+   "rapporto": 3.54
+  },
+  {
+   "id": "testata-visitata-su-foto-bianca-con-ombra",
+   "foreground": "#939393",
+   "background": "#2b2b2b",
+   "minimo": 4.5,
+   "rapporto": 4.61
+  }
+ ]
+}

@@ -4,13 +4,14 @@
 
 Sito in HTML, PHP e JavaScript senza framework, con database PostgreSQL.
 
-## Tre versioni indipendenti
+## Quattro versioni indipendenti
 
 | Cartella | Versione |
 |---|---|
 | `v1/` | Prima versione: sfera armillare 3D, palette delle cinque mostre da `refs.md` |
 | `v2/` | Seconda versione, ispirata a miligram.pt: carta e inchiostro, macchina da scrivere, sfera di puntini 3D |
-| `v3/` | Terza versione, la definitiva: parte dalla seconda; il menu sta nella testata e diventa a schermo intero solo quando non c'è spazio. Lo stile è nei file di base, senza un foglio che li sovrascrive |
+| `v3/` | Terza versione: parte dalla seconda; il menu sta nella testata e diventa a schermo intero solo quando non c'è spazio. Lo stile è nei file di base, senza un foglio che li sovrascrive |
+| `v4/` | Quarta versione: stesse funzioni della terza, design rifatto da zero, in bianco e nero. La home è una discesa a tutto schermo: scorrendo, ogni foto si sgretola in sabbia e diventa il mondo successivo |
 
 Ogni cartella contiene tutto il proprio codice (pagine PHP, CSS, JavaScript, immagini e librerie): si può modificare una versione senza toccare l'altra.
 In comune c'è solo il database, in `database/`: tutte le versioni leggono e scrivono gli stessi dati.
@@ -26,10 +27,11 @@ psql -d kronos -f database/seed.sql
 cp v1/php/config.example.php v1/php/config.php   # poi inserisci utente e password
 cp v2/php/config.example.php v2/php/config.php   # le stesse credenziali
 cp v3/php/config.example.php v3/php/config.php   # le stesse credenziali
+cp v4/php/config.example.php v4/php/config.php   # le stesse credenziali
 php -S localhost:8000
 ```
 
-Su http://localhost:8000 una pagina rimanda alle tre versioni: http://localhost:8000/v1/, http://localhost:8000/v2/ e http://localhost:8000/v3/.
+Su http://localhost:8000 una pagina rimanda alle quattro versioni, da http://localhost:8000/v1/ a http://localhost:8000/v4/.
 
 ## Struttura di una versione
 
@@ -90,7 +92,23 @@ In `v3/` non c'è un foglio di stile aggiuntivo: gli stessi file (`style.css`, `
 | `php/eventi.php` | Posti rimasti, controlli e campi del modulo, comuni a `evento.php` e `gestisci-evento.php` |
 | `php/admin.php` | Solo staff: eventi (aggiungi, modifica, cancella), chi li ha prenotati, prenotazioni delle visite dei prossimi 14 giorni |
 
-### Account (solo `v3/`)
+In `v4/` ci sono tutte le pagine della terza versione, account compresi. Cambia questo:
+
+| Percorso | Contenuto |
+|---|---|
+| `js/sabbia.js` | Animazione della home in WebGL2, senza librerie. Caricato solo nella home; si spegne con «riduci movimento» e, se WebGL2 manca, restano le foto ferme |
+| `js/main.js`, `js/avvio.js`, `js/validation.js` | Menu, modalità notte, totale dei biglietti e validazione. Niente GSAP né Three.js |
+| `css/stile.css` | Unico foglio di stile: bianco, nero e grigi; il colore è solo nelle foto (e nel rosso degli errori). Giorno e notte stanno insieme in `light-dark()` |
+| `php/index.php` | Le scene della discesa, poi orari, prezzi ed eventi |
+| `php/mostra.php` | Apertura con la foto a tutto schermo e, in fondo, il rimando alla mostra successiva |
+| `php/funzioni.php` | In più: `foto()` (testo alternativo e copia leggera delle foto), `data_evento()`, `url_base()` |
+| `php/accessibilita.php` | Dichiarazione di accessibilità, collegata dal piè di pagina |
+| `img/**/*-800.webp` | Copie larghe 800 pixel, scelte dal browser con `srcset` |
+
+Regole del corso applicate in `v4/`: titoli entro 55 caratteri e descrizioni entro 145, tutti diversi; indirizzo canonico e tag Open Graph;
+testi alternativi descrittivi con il punto finale; nessun link alla pagina in cui ci si trova; tabelle con descrizione; tema scuro anche senza JavaScript.
+
+### Account (`v3/` e `v4/`)
 
 Il login è facoltativo: senza account si prenota e si gestisce tutto con codice ed email, come nelle altre versioni.
 Account di prova (in `database/seed.sql`):
@@ -109,11 +127,12 @@ Fuori dalle versioni:
 
 | Percorso | Contenuto |
 |---|---|
-| `index.php`, `scelta.css` | Pagina di scelta tra le due versioni |
-| `robots.txt` | Indica le due mappe del sito ed esclude le pagine di servizio |
+| `index.php`, `scelta.css` | Pagina di scelta tra le versioni |
+| `robots.txt` | Indica le mappe del sito ed esclude le pagine di servizio |
 | `database/` | Schema e dati di esempio, comuni a tutte le versioni; `migrazione-requisiti.sql`, `migrazione-tessere.sql`, `migrazione-utenti.sql` e `migrazione-eventi.sql`, in questo ordine, aggiornano un database creato con uno schema precedente senza perdere i dati |
 | `docs/schema-er.drawio` | Schema E/R del database (notazione di Chen), da aprire con draw.io o app.diagrams.net; UTENTE, PRENOTAZIONE EVENTO e le relazioni Effettua, Richiede, Fa, Riguarda e Riserva riguardano solo la terza versione |
 | `docs/genera_svg.py`, `docs/genera_prodotti.py` | Generano le illustrazioni nei colori di `refs.md`, per esempio `python3 docs/genera_svg.py v1/img/mostre` |
+| `docs/contrasto-v4.json` | Le coppie di colori della quarta versione con il rapporto di contrasto calcolato |
 | `docs/contrasto.json` | Coppie di colori verificate per il contrasto WCAG AA, comprese quelle dei link visitati (3:1 rispetto ai non visitati), per entrambe le versioni |
 
 Il sito funziona anche con JavaScript disattivato: il menu resta sempre visibile e i form vengono validati dal server.

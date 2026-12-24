@@ -22,7 +22,20 @@ Disallow: /v3/php/esci.php
 Disallow: /v3/php/account.php
 Disallow: /v3/php/profilo.php
 Disallow: /v3/php/admin.php
+# quarta versione
+Disallow: /v4/php/gestisci.php
+Disallow: /v4/php/gestisci-tessera.php
+Disallow: /v4/php/gestisci-evento.php
+Disallow: /v4/php/disiscrizione.php
+Disallow: /v4/php/newsletter.php
+Disallow: /v4/php/accedi.php
+Disallow: /v4/php/registrati.php
+Disallow: /v4/php/esci.php
+Disallow: /v4/php/account.php
+Disallow: /v4/php/profilo.php
+Disallow: /v4/php/admin.php
 
 Sitemap: http://localhost:8000/v1/sitemap.php
 Sitemap: http://localhost:8000/v2/sitemap.php
 Sitemap: http://localhost:8000/v3/sitemap.php
+Sitemap: http://localhost:8000/v4/sitemap.php

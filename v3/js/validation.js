@@ -20,6 +20,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Doppio invio: con la connessione lenta un secondo clic manderebbe un altro POST
+    // (due prenotazioni, due tessere). Registrato dopo la validazione per vedere se ha bloccato l'invio.
+    // Un flag invece di disabled: un pulsante disabilitato non viene inviato insieme al form.
+    document.querySelectorAll('form').forEach((form) => {
+        if (form.method !== 'post') return;
+        form.addEventListener('submit', (ev) => {
+            if (ev.defaultPrevented) return;
+            if (form.dataset.inviato) ev.preventDefault();
+            else form.dataset.inviato = '1';
+        });
+    });
+});
+
+// Tornando indietro il browser può ripristinare la pagina dalla cache con il flag ancora attivo
+window.addEventListener('pageshow', (ev) => {
+    if (ev.persisted) document.querySelectorAll('form[data-inviato]').forEach((f) => delete f.dataset.inviato);
 });
 
 function valida(form) {
