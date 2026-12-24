@@ -33,7 +33,7 @@ h1, h2, h3 {
     margin: 0 0 0.5em;
     text-wrap: balance;
 }
-h1, h2, caption, .v2-piede-motto, .v2-menu a {
+h1, h2, caption, .v2-piede-motto, .v2-menu a, .v2-menu li span {
     font-family: var(--serif);
     font-weight: 300;
     font-variation-settings: "opsz" 144;

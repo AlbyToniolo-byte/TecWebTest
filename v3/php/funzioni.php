@@ -35,6 +35,12 @@ function data_estesa(string $data, bool $conAnno = false): string
     return $conAnno ? $s . ' ' . date('Y', $t) : $s;
 }
 
+// "31 gennaio 2027", da usare dopo una preposizione: "fino al 31 gennaio 2027"
+function data_senza_giorno(string $data): string
+{
+    return explode(' ', data_estesa($data, true), 2)[1];
+}
+
 function ora(?string $ora): string
 {
     return $ora ? date('G:i', strtotime($ora)) : '';
@@ -177,6 +183,33 @@ function asset(string $percorso): string
 function immagine(string $percorso): string
 {
     return asset(preg_replace('/\.svg$/', '.webp', $percorso));
+}
+
+// Testi alternativi delle foto: descrivono quello che si vede. Una foto senza voce qui ha alt vuoto (decorativa).
+const ALT_FOTO = [
+    'home-museo'            => 'Scheletro di un dinosauro dal collo lungo al centro della galleria del museo, sotto un tetto di vetro.',
+    'mondo-celeste'         => 'Grande sfera armillare in bronzo sulla terrazza, di notte, davanti alla Via Lattea.',
+    'mitologia'             => 'Il cavallo di Troia in legno su un carro a ruote, tra vasi e statue antiche.',
+    'mitologia-pagina'      => 'Statue in marmo di Atena, Zeus in trono con il fulmine e Poseidone con il tridente.',
+    'dinosauri'             => 'Scheletro completo di Tyrannosaurus rex con le fauci aperte, in una sala con alte finestre.',
+    'era-glaciale'          => 'Mammut lanoso con lunghe zanne in una pianura innevata, davanti a un ghiacciaio.',
+    'atlantide'             => 'Rovine di un tempio greco sul fondo del mare, coperte di alghe e coralli.',
+    'atlante-dinosauri'     => 'Libro aperto con disegni di dinosauri attorno a una mappa del mondo.',
+    'cavallo-troia-legno'   => 'Modellino in legno del cavallo di Troia su quattro ruote.',
+    'kit-scavo-fossile'     => 'Dente fossile in un blocco di gesso, con uno scalpello e un pennello.',
+    'kylix-figure-rosse'    => 'Coppa greca nera a due manici, con un guerriero dipinto in rosso sul fondo.',
+    'mammut-peluche'        => 'Mammut di peluche marrone, seduto, con le zanne bianche.',
+    'odissea-illustrata'    => 'Volume blu con una nave greca e una cornice a greca stampate in oro.',
+    'planisfero-celeste'    => 'Planisfero blu con una finestra ovale da cui si vedono le costellazioni.',
+    'platone-timeo-crizia'  => 'Libro dalla copertina chiara con il busto di Platone, accanto a un ramo di ulivo.',
+    'poster-costellazioni'  => 'Poster blu notte con le costellazioni, in una cornice di legno.',
+    'tazza-pleistocene'     => 'Tazza bianca fumante decorata con due mammut nella neve.',
+];
+
+/** Testo alternativo della foto indicata da un percorso del database o della cartella img/. */
+function alt_foto(string $percorso): string
+{
+    return ALT_FOTO[pathinfo($percorso, PATHINFO_FILENAME)] ?? '';
 }
 
 // --- Account e accesso ---------------------------------------------------------

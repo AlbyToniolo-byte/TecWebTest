@@ -14,7 +14,7 @@ $speciale = array_values(array_filter($mostre, fn($m) => $m['speciale']))[0] ?? 
 $oggi = stato_apertura_oggi();
 
 briciole([]);
-pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologia greca, era glaciale, Atlantide e mondo celeste in un unico percorso.',
+pagina_inizio('Mondi perduti, mostre e biglietti', 'Kronos è il museo dei mondi perduti: dinosauri, mitologia greca, era glaciale, Atlantide e mondo celeste in un unico percorso.',
     'home', null, false, ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'puntini.js']);
 ?>
 
@@ -38,7 +38,7 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
 </section>
 
 <section class="v2-sezione v2-doppia" aria-labelledby="titolo-tempo">
-    <figure class="v2-media" data-rivela=""><img src="<?= e(asset('img/home-museo.webp')) ?>" alt="" width="1600" height="1200" loading="lazy" /></figure>
+    <figure class="v2-media" data-rivela=""><img src="<?= e(asset('img/home-museo.webp')) ?>" alt="<?= e(alt_foto('home-museo')) ?>" width="1600" height="1200" loading="lazy" /></figure>
     <div>
         <h2 id="titolo-tempo">Qui, il tempo si visita a piedi.</h2>
         <p>Prende il nome da Crono, il titano che divorava i figli, e da Chronos, il tempo che tutto consuma. Ogni piano è un'epoca che non c'è più: la attraversi in un pomeriggio, scendendo dalle stelle al mare.</p>
@@ -50,9 +50,9 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
 <?php if ($speciale): ?>
 <section class="v2-scuro v2-fascia" aria-labelledby="titolo-speciale">
     <div class="v2-vetrina">
-        <img src="<?= e(immagine($speciale['immagine'])) ?>" alt="" width="1600" height="1000" loading="lazy" />
+        <img src="<?= e(immagine($speciale['immagine'])) ?>" alt="<?= e(alt_foto($speciale['immagine'])) ?>" width="1600" height="1000" loading="lazy" />
         <div class="v2-vetrina-scheda">
-            <p class="v2-occhiello">Fino al <?= e(data_estesa($speciale['data_fine'], true)) ?></p>
+            <p class="v2-occhiello">Fino al <?= e(data_senza_giorno($speciale['data_fine'])) ?></p>
             <h2 id="titolo-speciale"><?= e($speciale['titolo']) ?></h2>
             <p><?= e($speciale['nota_speciale']) ?></p>
             <a class="bottone" href="mostra.php?m=<?= e($speciale['slug']) ?>">Scopri l'installazione</a>
@@ -62,7 +62,7 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
 <?php endif; ?>
 
 <section class="v2-sezione" aria-labelledby="titolo-biglietto">
-    <h2 id="titolo-biglietto" class="v2-titolo-largo">Non serve una macchina del tempo,<br />basta un biglietto.</h2>
+    <h2 id="titolo-biglietto" class="v2-titolo-largo"><span class="v2-riga">Non serve una macchina del tempo,</span> <span class="v2-riga">basta un biglietto.</span></h2>
     <div class="v2-colonne">
         <p class="v2-colonna-intro">Il biglietto vale per tutte e cinque le mostre, compresa l'installazione speciale. Prenotando online scegli la fascia oraria ed eviti la coda.</p>
         <div>
@@ -123,14 +123,14 @@ pagina_inizio('Home', 'Kronos è il museo dei mondi perduti: dinosauri, mitologi
     <div class="v2-puntini-fisso">
         <div class="v2-puntini-scena" aria-hidden="true"></div>
         <div class="v2-puntini-testo">
-            <h2 id="titolo-percorso">Dal cielo all'abisso,<br />un solo percorso.</h2>
+            <h2 id="titolo-percorso"><span class="v2-riga">Dal cielo all'abisso,</span> <span class="v2-riga">un solo percorso.</span></h2>
             <button class="bottone-testo v2-pausa" type="button" data-pausa="" hidden="hidden">Ferma le animazioni</button>
         </div>
     </div>
 </section>
 
 <section class="v2-sezione v2-domande" aria-labelledby="titolo-domande">
-    <h2 id="titolo-domande">Le domande di chi viene<br />per la prima volta</h2>
+    <h2 id="titolo-domande"><span class="v2-riga">Le domande di chi viene</span> <span class="v2-riga">per la prima volta</span></h2>
     <div>
         <details>
             <summary>Serve prenotare?</summary>

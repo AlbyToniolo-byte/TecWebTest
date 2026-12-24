@@ -30,9 +30,17 @@ function marchio_sfera(int $lato = 40): string
 // Script per gli effetti allo scorrimento (GSAP), usati dalle pagine mostra
 const SCRIPT_SCORRIMENTO = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'scorrimento.js'];
 
+/** Voce di menu: un link, tranne sulla pagina stessa, dove è solo il nome della pagina corrente. */
+function voce(string $href, string $testo, bool $sezione = false): string
+{
+    return $href === basename($_SERVER['SCRIPT_NAME'])
+        ? '<span aria-current="page">' . e($testo) . '</span>'
+        : '<a href="' . e($href) . '"' . ($sezione ? ' aria-current="true"' : '') . '>' . e($testo) . '</a>';
+}
+
 /**
- * @param string      $titolo      parte specifica del <title>
- * @param string      $descrizione meta description
+ * @param string      $titolo      parte specifica del <title>, con la parola chiave all'inizio
+ * @param string      $descrizione meta description (accorciata a 145 caratteri)
  * @param string      $attiva      chiave di VOCI_MENU della pagina corrente
  * @param string|null $tema        mostra della pagina: ne prende il colore d'accento (vedi css/themes.css)
  * @param bool        $sopraImmagine non usato qui: la testata non si sovrappone mai alle immagini
@@ -40,6 +48,9 @@ const SCRIPT_SCORRIMENTO = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js',
  */
 function pagina_inizio(string $titolo, string $descrizione, string $attiva = '', ?string $tema = null, bool $sopraImmagine = false, array $script = []): void
 {
+    // Limiti del corso di SEO: 55 caratteri per il titolo, 145 per la descrizione
+    $titoloPagina = mb_strlen($titolo) <= 40 ? $titolo . ' | Museo Kronos' : $titolo;
+    $descrizione = mb_strimwidth($descrizione, 0, 145, '…');
     $classi = 'v2 ' . ($tema ? 'tema-' . $tema : 'tema-casa');
     ?>
 <!DOCTYPE html>
@@ -47,7 +58,7 @@ function pagina_inizio(string $titolo, string $descrizione, string $attiva = '',
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><?= e($titolo) ?> | Kronos, Museo dei Mondi Perduti</title>
+    <title><?= e($titoloPagina) ?></title>
     <meta name="description" content="<?= e($descrizione) ?>" />
     <meta name="theme-color" content="#f4f4f2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,10 +81,9 @@ function pagina_inizio(string $titolo, string $descrizione, string $attiva = '',
 <body class="<?= e($classi) ?>">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header id="cima" class="v2-testata">
-    <a class="v2-marchio marchio" href="index.php"<?= $attiva === 'home' ? ' aria-current="page"' : '' ?>>
-        <?= marchio_sfera(34) ?>
-        <span translate="no">Kronos</span>
-    </a>
+    <?php $logo = marchio_sfera(34) . '<span translate="no">Kronos</span>'; ?>
+    <?= basename($_SERVER['SCRIPT_NAME']) === 'index.php' ? '<span class="v2-marchio marchio">' . $logo . '</span>' : '<a class="v2-marchio marchio" href="index.php">' . $logo . '</a>' ?>
+
     <!-- Menu nella testata; se non c'è spazio diventa un pannello a schermo intero (js/main.js) -->
     <nav id="v2-menu" class="v2-menu" aria-label="Principale">
         <ul>
@@ -81,7 +91,7 @@ function pagina_inizio(string $titolo, string $descrizione, string $attiva = '',
             // Ultima voce: l'accesso, oppure l'area personale per chi ha già fatto l'accesso
             $voci = VOCI_MENU + (utente() ? ['account' => ['account.php', 'Area personale']] : ['accedi' => ['accedi.php', 'Accedi']]);
             foreach ($voci as $chiave => [$href, $etichetta]): ?>
-                <li><a href="<?= e($href) ?>"<?= $chiave === $attiva ? ' aria-current="page"' : '' ?>><?= e($etichetta) ?></a></li>
+                <li><?= voce($href, $etichetta, $chiave === $attiva) ?></li>
             <?php endforeach; ?>
         </ul>
         <p class="v2-menu-piede"><a class="bottone bottone-secondario" href="visit.php#prenota">Prenota la visita</a></p>
@@ -109,20 +119,20 @@ function pagina_fine(): void
 </main>
 <footer class="v2-piede v2-scuro">
     <div class="v2-piede-griglia">
-        <p class="v2-piede-motto" aria-hidden="true">Mondi <em>perduti</em><br />per menti curiose.</p>
+        <p class="v2-piede-motto" aria-hidden="true"><span class="v2-riga">Mondi <em>perduti</em></span> <span class="v2-riga">per menti curiose.</span></p>
         <section aria-labelledby="piede-dove">
             <h2 id="piede-dove">Dove siamo</h2>
-            <address>Piazza Crono 1<br /><a href="mailto:info@kronos-museo.it">info@kronos-museo.it</a></address>
+            <address><p>Piazza Crono 1</p><p><a href="mailto:info@kronos-museo.it">info@kronos-museo.it</a></p></address>
             <ul class="v2-piede-link">
                 <?php foreach (VOCI_MENU as [$href, $etichetta]): ?>
-                    <li><a href="<?= e($href) ?>"><?= e($etichetta) ?></a></li>
+                    <li><?= voce($href, $etichetta) ?></li>
                 <?php endforeach; ?>
             </ul>
             <ul class="v2-piede-link">
-                <li><a href="gestisci.php">Gestisci la prenotazione</a></li>
-                <li><a href="gestisci-tessera.php">Gestisci la tessera</a></li>
-                <li><a href="gestisci-evento.php">Gestisci un evento prenotato</a></li>
-                <li><a href="<?= utente() ? 'account.php">Area personale' : 'accedi.php">Accedi o registrati' ?></a></li>
+                <li><?= voce('gestisci.php', 'Gestisci la prenotazione') ?></li>
+                <li><?= voce('gestisci-tessera.php', 'Gestisci la tessera') ?></li>
+                <li><?= voce('gestisci-evento.php', 'Gestisci un evento prenotato') ?></li>
+                <li><?= utente() ? voce('account.php', 'Area personale') : voce('accedi.php', 'Accedi o registrati') ?></li>
             </ul>
         </section>
         <section aria-labelledby="piede-orari">
@@ -149,7 +159,7 @@ function pagina_fine(): void
                 </div>
                 <p class="errore" id="news-email-errore" hidden="hidden"></p>
             </form>
-            <p class="piede-annulla">Non vuoi più riceverla? <a href="disiscrizione.php">Annulla l'iscrizione</a></p>
+            <p class="piede-annulla">Non vuoi più riceverla? <?= voce('disiscrizione.php', 'Annulla l\'iscrizione') ?></p>
         </section>
     </div>
     <div class="v2-piede-fondo">

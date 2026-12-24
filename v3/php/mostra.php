@@ -36,12 +36,12 @@ if (!is_file(__DIR__ . '/../' . preg_replace('/\.svg$/', '.webp', $foto))) {
     $foto = $mostra['immagine'];
 }
 ?>
-<div class="sfondo-mostra"><img src="<?= e(immagine($foto)) ?>" alt="" width="1600" height="1000" fetchpriority="high" /></div>
+<div class="sfondo-mostra"><img src="<?= e(immagine($foto)) ?>" alt="<?= e(alt_foto($foto)) ?>" width="1600" height="1000" fetchpriority="high" /></div>
 
 <header class="apertura">
     <div class="contenitore">
         <?php if ($mostra['speciale']): ?>
-            <p class="etichetta-speciale">Installazione speciale fino al <?= e(data_estesa($mostra['data_fine'], true)) ?></p>
+            <p class="etichetta-speciale">Installazione speciale fino al <?= e(data_senza_giorno($mostra['data_fine'])) ?></p>
         <?php endif; ?>
         <h1><?= e($mostra['titolo']) ?></h1>
         <p class="sottotitolo"><?= e($mostra['sottotitolo']) ?></p>

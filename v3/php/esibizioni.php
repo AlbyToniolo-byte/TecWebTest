@@ -32,10 +32,10 @@ pagina_inizio('Mostre ed eventi', 'Le cinque mostre di Kronos e il calendario di
     <ul class="elenco-mostre">
         <?php foreach ($mostre as $m): ?>
             <li class="voce-mostra tema-<?= e($m['tema']) ?>">
-                <figure class="arco" data-rivela=""><img src="<?= e(immagine($m['immagine'])) ?>" alt="" width="1600" height="1000" loading="lazy" /></figure>
+                <figure class="arco" data-rivela=""><img src="<?= e(immagine($m['immagine'])) ?>" alt="<?= e(alt_foto($m['immagine'])) ?>" width="1600" height="1000" loading="lazy" /></figure>
                 <div>
                     <?php if ($m['speciale']): ?>
-                        <p class="etichetta-speciale">Installazione speciale fino al <?= e(data_estesa($m['data_fine'], true)) ?></p>
+                        <p class="etichetta-speciale">Installazione speciale fino al <?= e(data_senza_giorno($m['data_fine'])) ?></p>
                     <?php endif; ?>
                     <h2><a href="mostra.php?m=<?= e($m['slug']) ?>"><?= e($m['titolo']) ?></a></h2>
                     <p class="mondo-sottotitolo"><?= e($m['sottotitolo']) ?></p>

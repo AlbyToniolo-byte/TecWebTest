@@ -153,7 +153,7 @@ pagina_inizio('Gestione del museo', 'Area riservata allo staff del museo Kronos:
                     <tbody>
                         <?php foreach ($eventi as $ev): ?>
                             <tr>
-                                <th scope="row"><?= e($ev['titolo']) ?><?= $ev['mostra'] ? '<br /><span class="v2-nota">' . e($ev['mostra']) . '</span>' : '' ?></th>
+                                <th scope="row"><?= e($ev['titolo']) ?><?= $ev['mostra'] ? ' <span class="v2-nota v2-riga">' . e($ev['mostra']) . '</span>' : '' ?></th>
                                 <td><?= e(data_estesa($ev['inizio'], true)) ?>, <?= e(ora($ev['inizio'])) ?><?= $ev['inizio'] < $adesso ? ' (passato)' : '' ?></td>
                                 <td><?= e($ev['luogo']) ?></td>
                                 <td class="numero"><?= e(prezzo($ev['prezzo'])) ?></td>
@@ -270,7 +270,7 @@ pagina_inizio('Gestione del museo', 'Area riservata allo staff del museo Kronos:
                     <tbody>
                         <?php foreach ($iscritti as $i): ?>
                             <tr>
-                                <th scope="row"><?= e($i['titolo']) ?><br /><span class="v2-nota"><?= e(data_estesa($i['inizio'])) ?>, <?= e(ora($i['inizio'])) ?></span></th>
+                                <th scope="row"><?= e($i['titolo']) ?> <span class="v2-nota v2-riga"><?= e(data_estesa($i['inizio'])) ?>, <?= e(ora($i['inizio'])) ?></span></th>
                                 <td><?= e($i['nome']) ?></td>
                                 <td><?= e($i['email']) ?></td>
                                 <td class="numero"><?= (int) $i['posti'] ?></td>
